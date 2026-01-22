@@ -21,8 +21,7 @@ export function IntroSection() {
             </h3>
             <p className="body-2 text-light-neutral-1 dark:text-dark-neutral-1">
               Explore how continuous clearing auctions work through interactive
-              examples and visualizations. Learn about the mechanics, benefits,
-              and implementation of this innovative trading mechanism.
+              examples and visualizations using your own parameters. Purely for visualization and educational purposes.
             </p>
           </div>
         </Card>

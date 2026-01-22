@@ -131,7 +131,7 @@ export function ConfigureSection() {
             Configure
           </h2>
           <p className="body-2 text-light-neutral-2 dark:text-dark-neutral-2">
-            Set up your liquidity launchpad parameters. Configure the token
+            Set up your auction parameters. Configure the token
             details and define a stepwise release schedule.
           </p>
         </div>
