@@ -1,0 +1,31 @@
+@import '../styles/font.css';
+@import '../styles/typography.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-basel-grotesk;
+  }
+
+  html:has(main) {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-light-surface-1 text-light-neutral-1;
+    @apply dark:bg-dark-surface-1 dark:text-dark-neutral-1;
+  }
+}
+
+@layer utilities {
+  .divider {
+    @apply h-px bg-light-surface-3 dark:bg-dark-surface-3;
+  }
+
+  .site-max-width {
+    max-width: 1440px;
+  }
+}
