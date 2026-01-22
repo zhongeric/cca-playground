@@ -18,6 +18,25 @@
     @apply min-h-screen bg-light-surface-1 text-light-neutral-1;
     @apply dark:bg-dark-surface-1 dark:text-dark-neutral-1;
   }
+
+  /* Chart theme variables */
+  :root {
+    --chart-grid: #E8E8E8;
+    --chart-axis: #7D7D7D;
+    --chart-text: #7D7D7D;
+    --chart-text-secondary: #9B9B9B;
+    --chart-tooltip-bg: #FFFFFF;
+    --chart-tooltip-border: #E8E8E8;
+  }
+
+  .dark {
+    --chart-grid: #2B2B2B;
+    --chart-axis: #9B9B9B;
+    --chart-text: #9B9B9B;
+    --chart-text-secondary: #7D7D7D;
+    --chart-tooltip-bg: #131313;
+    --chart-tooltip-border: #2B2B2B;
+  }
 }
 
 @layer utilities {

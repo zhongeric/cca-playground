@@ -1,14 +1,8 @@
 import { Card } from "../ui/Card";
-import { Button } from "../ui/Button";
-import { ArrowRight } from "react-feather";
 
 export function IntroSection() {
-  const scrollToExamples = () => {
-    document.getElementById("examples")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section id="intro" className="min-h-screen flex flex-col justify-center">
+    <section id="intro" className="py-8">
       <div className="space-y-8">
         <div className="space-y-4">
           <h1 className="heading-1-mobile sm:heading-1 text-light-neutral-1 dark:text-dark-neutral-1">
@@ -30,10 +24,6 @@ export function IntroSection() {
               examples and visualizations. Learn about the mechanics, benefits,
               and implementation of this innovative trading mechanism.
             </p>
-            <Button onClick={scrollToExamples} variant="primary">
-              <span>Explore Examples</span>
-              <ArrowRight className="ml-2" size={16} />
-            </Button>
           </div>
         </Card>
       </div>

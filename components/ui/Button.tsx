@@ -16,14 +16,14 @@ export function Button({
   return (
     <button
       className={cn(
-        "rounded-medium font-basel-grotesk transition-colors inline-flex items-center justify-center",
+        "font-basel-grotesk transition-colors inline-flex items-center justify-center bg-transparent cursor-pointer",
         // Variants
         variant === "primary" &&
-          "bg-light-accent-1 dark:bg-dark-accent-1 text-white hover:bg-light-accent-1-hovered dark:hover:bg-dark-accent-1-hovered",
+          "text-light-accent-1 dark:text-dark-accent-1 hover:text-light-accent-1-hovered dark:hover:text-dark-accent-1-hovered",
         variant === "secondary" &&
-          "bg-light-accent-2 dark:bg-dark-accent-2 text-light-accent-1 dark:text-dark-accent-1 hover:bg-light-accent-2-hovered dark:hover:bg-dark-accent-2-hovered",
+          "text-light-neutral-1 dark:text-dark-neutral-1 hover:text-light-neutral-2 dark:hover:text-dark-neutral-2",
         variant === "tertiary" &&
-          "bg-light-surface-2 dark:bg-dark-surface-2 text-light-neutral-1 dark:text-dark-neutral-1 hover:bg-light-surface-2-hovered dark:hover:bg-dark-surface-2-hovered border border-light-surface-3 dark:border-dark-surface-3",
+          "text-light-neutral-2 dark:text-dark-neutral-2 hover:text-light-neutral-1 dark:hover:text-dark-neutral-1",
         // Sizes
         size === "small" &&
           "px-padding-small py-padding-x-small button-label-4",

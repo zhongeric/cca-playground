@@ -1,22 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Home, Info, Play, Code, HelpCircle, Menu, X } from "react-feather";
+import { Menu, X } from "react-feather";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
   id: string;
-  icon: React.ReactNode;
   label: string;
 }
 
 const navItems: NavItem[] = [
-  { id: "intro", icon: <Home size={20} />, label: "Introduction" },
-  { id: "how-it-works", icon: <Info size={20} />, label: "How It Works" },
-  { id: "examples", icon: <Play size={20} />, label: "Examples" },
-  { id: "technical", icon: <Code size={20} />, label: "Technical Details" },
-  { id: "faq", icon: <HelpCircle size={20} />, label: "FAQ" },
+  { id: "intro", label: "Intro" },
+  { id: "configure", label: "Configure" },
+  { id: "visualize", label: "Visualize" },
 ];
 
 interface SidebarProps {
@@ -39,7 +36,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
       {/* Mobile menu button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="fixed top-6 right-6 z-nav sm:hidden w-12 h-12 rounded-medium bg-light-surface-2 dark:bg-dark-surface-2 flex items-center justify-center shadow-light-short dark:shadow-dark-short"
+        className="fixed top-6 right-6 z-nav sm:hidden w-10 h-10 flex items-center justify-center text-light-neutral-2 dark:text-dark-neutral-2"
         aria-label="Toggle menu"
       >
         {mobileMenuOpen ? (
@@ -60,34 +57,37 @@ export function Sidebar({ activeSection }: SidebarProps) {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed left-0 top-0 h-screen w-16 sm:w-14 bg-light-surface-2 dark:bg-dark-surface-2 border-r border-light-surface-3 dark:border-dark-surface-3 flex flex-col items-center py-6 z-nav transition-transform",
+          "fixed sm:sticky sm:top-12 sm:self-start left-0 top-0 h-screen sm:h-fit w-64 sm:w-48 bg-transparent flex flex-col gap-6 px-6 sm:px-0 py-12 sm:py-16 border-r border-light-surface-3 dark:border-dark-surface-3 transition-transform",
           mobileMenuOpen
             ? "translate-x-0"
             : "-translate-x-full sm:translate-x-0",
         )}
       >
         {/* Navigation items */}
-        <nav className="flex-1 flex flex-col gap-2">
+        <nav className="flex flex-col gap-3 w-full">
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
-              onClick={() => scrollToSection(item.id)}
+              href={`#${item.id}`}
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection(item.id);
+              }}
               className={cn(
-                "w-10 h-10 rounded-small flex items-center justify-center transition-colors",
+                "w-full text-left text-sm tracking-wide transition-colors",
                 activeSection === item.id
-                  ? "bg-light-accent-2 dark:bg-dark-accent-2 text-light-accent-1 dark:text-dark-accent-1"
-                  : "text-light-neutral-2 dark:text-dark-neutral-2 hover:bg-light-surface-3 dark:hover:bg-dark-surface-3 hover:text-light-neutral-1 dark:hover:text-dark-neutral-1",
+                  ? "text-light-neutral-1 dark:text-dark-neutral-1"
+                  : "text-light-neutral-2 dark:text-dark-neutral-2 hover:text-light-neutral-1 dark:hover:text-dark-neutral-1",
               )}
               aria-label={item.label}
-              title={item.label}
             >
-              {item.icon}
-            </button>
+              {item.label}
+            </a>
           ))}
         </nav>
 
         {/* Theme toggle at bottom */}
-        <div className="mt-auto">
+        <div className="pt-6">
           <ThemeToggle />
         </div>
       </aside>

@@ -3,32 +3,33 @@
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MainContent } from "@/components/layout/MainContent";
 import { IntroSection } from "@/components/sections/IntroSection";
-import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
-import { ExamplesSection } from "@/components/sections/ExamplesSection";
-import { TechnicalSection } from "@/components/sections/TechnicalSection";
-import { FAQSection } from "@/components/sections/FAQSection";
+import { ConfigureSection } from "@/components/sections/ConfigureSection";
+import { VisualizeSection } from "@/components/sections/VisualizeSection";
 import { Divider } from "@/components/ui/Divider";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { LaunchpadProvider } from "@/contexts/LaunchpadContext";
+import { Agentation } from "agentation";
 
-const sectionIds = ["intro", "how-it-works", "examples", "technical", "faq"];
+const sectionIds = ["intro", "configure", "visualize"];
 
 export default function Home() {
   const activeSection = useScrollSpy(sectionIds);
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar activeSection={activeSection} />
-      <MainContent>
-        <IntroSection />
-        <Divider />
-        <HowItWorksSection />
-        <Divider />
-        <ExamplesSection />
-        <Divider />
-        <TechnicalSection />
-        <Divider />
-        <FAQSection />
-      </MainContent>
-    </div>
+    <LaunchpadProvider>
+      <div className="min-h-screen flex justify-center px-6 sm:px-10">
+        <div className="flex w-full site-max-width gap-12">
+          <Sidebar activeSection={activeSection} />
+          <MainContent>
+            <IntroSection />
+            <Divider />
+            <ConfigureSection />
+            <Divider />
+            <VisualizeSection />
+          </MainContent>
+        </div>
+      </div>
+      {process.env.NODE_ENV === "development" && <Agentation />}
+    </LaunchpadProvider>
   );
 }

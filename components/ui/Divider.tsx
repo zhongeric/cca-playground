@@ -5,5 +5,5 @@ interface DividerProps {
 }
 
 export function Divider({ className }: DividerProps) {
-  return <div className={cn("divider my-12", className)} />;
+  return <div className={cn("divider my-8", className)} />;
 }
