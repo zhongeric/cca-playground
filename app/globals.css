@@ -27,6 +27,11 @@
     --chart-text-secondary: #9B9B9B;
     --chart-tooltip-bg: #FFFFFF;
     --chart-tooltip-border: #E8E8E8;
+    --code-key: #C70A92;
+    --code-string: #0E7C3A;
+    --code-number: #1B6EF3;
+    --code-boolean: #9A3412;
+    --code-keyword: #6E3AFF;
   }
 
   .dark {
@@ -36,6 +41,11 @@
     --chart-text-secondary: #7D7D7D;
     --chart-tooltip-bg: #131313;
     --chart-tooltip-border: #2B2B2B;
+    --code-key: #FC74FE;
+    --code-string: #34D399;
+    --code-number: #60A5FA;
+    --code-boolean: #F59E0B;
+    --code-keyword: #A78BFA;
   }
 }
 
@@ -46,5 +56,25 @@
 
   .site-max-width {
     max-width: 1440px;
+  }
+
+  .code-block .token-key {
+    color: var(--code-key);
+  }
+
+  .code-block .token-string {
+    color: var(--code-string);
+  }
+
+  .code-block .token-number {
+    color: var(--code-number);
+  }
+
+  .code-block .token-boolean {
+    color: var(--code-boolean);
+  }
+
+  .code-block .token-keyword {
+    color: var(--code-keyword);
   }
 }

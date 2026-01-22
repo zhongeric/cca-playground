@@ -39,6 +39,7 @@ export function ConfigureSection() {
       tokenSymbol: "UNI",
       tokenName: "Uniswap",
       totalSupply: "1,000,000,000", // 1 billion tokens (18 decimals applied on submit)
+      auctionPercentage: "10", // 10% default
       floorFdv: "10,000,000", // $10M default
       startBlock: "0",
       auctionSteps: [
@@ -88,6 +89,9 @@ export function ConfigureSection() {
     const totalSupplyWithDecimals =
       BigInt(totalSupplyWithoutCommas) * BigInt(10 ** 18);
 
+    // Parse auction percentage
+    const auctionPercentageValue = parseFloat(data.auctionPercentage);
+
     // Parse floor FDV
     const floorFdvWithoutCommas = data.floorFdv.replace(/,/g, "");
     const floorFdvValue = parseFloat(floorFdvWithoutCommas);
@@ -97,6 +101,7 @@ export function ConfigureSection() {
       tokenSymbol: data.tokenSymbol,
       tokenName: data.tokenName,
       totalSupply: totalSupplyWithDecimals,
+      auctionPercentage: auctionPercentageValue,
       floorFdv: floorFdvValue,
       startBlock: BigInt(data.startBlock),
       auctionSteps: data.auctionSteps,
@@ -171,40 +176,80 @@ export function ConfigureSection() {
               </FormField>
             </div>
 
-            {/* Total Supply and Floor FDV */}
+            {/* Total Supply, Auction %, and Floor FDV */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
               <FormField>
-                <Label htmlFor="totalSupply" required>
-                  Total Supply
-                </Label>
-                <Input
-                  id="totalSupply"
-                  type="text"
-                  placeholder="e.g., 1,000,000,000"
-                  {...register("totalSupply", {
-                    onChange: (e) => {
-                      const rawValue = e.target.value.replace(/,/g, "");
-                      if (rawValue === "") {
-                        setValue("totalSupply", "", {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                        });
-                        return;
-                      }
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 items-start">
+                  <div className="space-y-1">
+                    <Label htmlFor="totalSupply" required>
+                      Total Supply
+                    </Label>
+                    <Input
+                      id="totalSupply"
+                      type="text"
+                      placeholder="e.g., 1,000,000,000"
+                      {...register("totalSupply", {
+                        onChange: (e) => {
+                          const rawValue = e.target.value.replace(/,/g, "");
+                          if (rawValue === "") {
+                            setValue("totalSupply", "", {
+                              shouldValidate: true,
+                              shouldDirty: true,
+                            });
+                            return;
+                          }
 
-                      if (/^\d*$/.test(rawValue)) {
-                        setValue("totalSupply", formatWithCommas(rawValue), {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                        });
-                      }
-                    },
-                  })}
-                  error={!!errors.totalSupply}
-                />
+                          if (/^\d*$/.test(rawValue)) {
+                            setValue("totalSupply", formatWithCommas(rawValue), {
+                              shouldValidate: true,
+                              shouldDirty: true,
+                            });
+                          }
+                        },
+                      })}
+                      error={!!errors.totalSupply}
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <Label htmlFor="auctionPercentage" required>
+                      % for auction
+                    </Label>
+                    <Input
+                      id="auctionPercentage"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="1"
+                      placeholder="e.g., 10"
+                      {...register("auctionPercentage", {
+                        onChange: (e) => {
+                          const rawValue = e.target.value;
+                          if (rawValue === "") {
+                            setValue("auctionPercentage", "", {
+                              shouldValidate: true,
+                              shouldDirty: true,
+                            });
+                            return;
+                          }
+
+                          if (/^\d*\.?\d*$/.test(rawValue)) {
+                            setValue("auctionPercentage", rawValue, {
+                              shouldValidate: true,
+                              shouldDirty: true,
+                            });
+                          }
+                        },
+                      })}
+                      error={!!errors.auctionPercentage}
+                    />
+                  </div>
+                </div>
                 <FormError message={errors.totalSupply?.message} />
+                <FormError message={errors.auctionPercentage?.message} />
                 <p className="body-3 text-light-neutral-2 dark:text-dark-neutral-2 mt-1">
-                  Enter total supply excluding decimals.
+                  Enter total supply excluding decimals and the auction %
+                  allocation.
                 </p>
               </FormField>
 

@@ -118,11 +118,15 @@ export function calculateTotalReleased(
     }
   }
 
-  // Convert MPS-blocks to actual tokens
-  // Formula: (mpsBlocks / MPS_DENOMINATOR) * totalSupply
+  // Calculate auction supply from total supply and auction percentage
+  const auctionSupply =
+    (params.totalSupply * BigInt(Math.floor(params.auctionPercentage * 100))) /
+    BigInt(10000);
+
+  // Convert MPS-blocks to actual tokens from auction supply
+  // Formula: (mpsBlocks / MPS_DENOMINATOR) * auctionSupply
   const tokensReleased =
-    (BigInt(cumulativeMpsBlocks) * params.totalSupply) /
-    BigInt(MPS_DENOMINATOR);
+    (BigInt(cumulativeMpsBlocks) * auctionSupply) / BigInt(MPS_DENOMINATOR);
 
   return tokensReleased;
 }
@@ -130,6 +134,7 @@ export function calculateTotalReleased(
 /**
  * Generates the complete release schedule for visualization.
  * Returns an array of points showing cumulative release at each step boundary.
+ * Releases tokens based on auction supply (totalSupply * auctionPercentage / 100).
  *
  * @param params - Launchpad parameters
  * @returns Array of release schedule points for graphing
@@ -140,6 +145,11 @@ export function generateReleaseSchedule(
   const points: ReleaseSchedulePoint[] = [];
   let currentBlock = params.startBlock;
   let cumulativeMpsBlocks = 0;
+
+  // Calculate auction supply from total supply and auction percentage
+  const auctionSupply =
+    (params.totalSupply * BigInt(Math.floor(params.auctionPercentage * 100))) /
+    BigInt(10000);
 
   // Add starting point (block 0, 0 tokens released)
   points.push({
@@ -164,7 +174,7 @@ export function generateReleaseSchedule(
       const totalMpsBlocks = cumulativeMpsBlocks + mpsBlocksInSegment;
 
       const cumulativeReleased =
-        (BigInt(totalMpsBlocks) * params.totalSupply) / BigInt(MPS_DENOMINATOR);
+        (BigInt(totalMpsBlocks) * auctionSupply) / BigInt(MPS_DENOMINATOR);
 
       const blockNumber = currentBlock + BigInt(blocksIntoStep);
 
@@ -185,8 +195,7 @@ export function generateReleaseSchedule(
     const totalMpsBlocksAtEnd =
       cumulativeMpsBlocks + step.mpsPerBlock * step.numBlocks;
     const cumulativeReleasedAtEnd =
-      (BigInt(totalMpsBlocksAtEnd) * params.totalSupply) /
-      BigInt(MPS_DENOMINATOR);
+      (BigInt(totalMpsBlocksAtEnd) * auctionSupply) / BigInt(MPS_DENOMINATOR);
 
     // Only add if it's not the same as the last point
     if (points[points.length - 1].blockNumber !== stepEndBlock) {
@@ -210,17 +219,21 @@ export function generateReleaseSchedule(
 
 /**
  * Calculates the remaining unreleased supply at a given block.
+ * Returns remaining tokens from auction supply (not total supply).
  *
  * @param currentBlock - The current block number
  * @param params - Launchpad parameters
- * @returns Remaining tokens not yet released
+ * @returns Remaining tokens not yet released from auction supply
  */
 export function getRemainingSupply(
   currentBlock: bigint,
   params: LaunchpadParameters,
 ): bigint {
   const released = calculateTotalReleased(currentBlock, params);
-  return params.totalSupply - released;
+  const auctionSupply =
+    (params.totalSupply * BigInt(Math.floor(params.auctionPercentage * 100))) /
+    BigInt(10000);
+  return auctionSupply - released;
 }
 
 /**
@@ -261,10 +274,13 @@ export function calculateMetrics(
   params: LaunchpadParameters,
 ): LaunchpadMetrics {
   const totalReleased = calculateTotalReleased(currentBlock, params);
-  const remainingSupply = params.totalSupply - totalReleased;
+  const auctionSupply =
+    (params.totalSupply * BigInt(Math.floor(params.auctionPercentage * 100))) /
+    BigInt(10000);
+  const remainingSupply = auctionSupply - totalReleased;
   const percentageReleased =
-    params.totalSupply > 0n
-      ? Number((totalReleased * 10000n) / params.totalSupply) / 100
+    auctionSupply > 0n
+      ? Number((totalReleased * 10000n) / auctionSupply) / 100
       : 0;
 
   return {
@@ -282,6 +298,9 @@ export function calculateMetrics(
  * Calculates estimated funds raised based on clearing prices and token releases.
  * Formula: For each token release, funds = clearing_FDV * (tokens_released / total_supply)
  * Where clearing_FDV = floor_FDV * (1 + pct_above_baseline / 100)
+ *
+ * Note: Clearing FDV is based on total supply, so we use total supply in the denominator
+ * to get the correct price per token, then multiply by tokens released (from auction supply).
  *
  * @param params - Launchpad parameters
  * @param overlayData - Array of clearing price data points by block
@@ -318,10 +337,11 @@ export function calculateEstimatedFundsRaised(
       endBlock,
     );
 
-    // Calculate clearing FDV at this block
+    // Calculate clearing FDV at this block (based on total supply)
     const clearingFdv = params.floorFdv * (1 + pctAboveBaseline / 100);
 
     // Calculate funds raised: clearing_FDV * (tokens_released / total_supply)
+    // This gives us: price_per_token * tokens_released
     const fundsAtBlock = clearingFdv * (incrementalRelease / totalSupply);
     totalFunds += fundsAtBlock;
   }

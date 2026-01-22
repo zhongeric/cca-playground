@@ -53,6 +53,14 @@ export const launchpadSchema = z
         }
       }, "Total supply must be a positive number"),
 
+    auctionPercentage: z
+      .string()
+      .min(1, "Auction percentage is required")
+      .refine((val) => {
+        const num = parseFloat(val);
+        return !isNaN(num) && num > 0 && num <= 100;
+      }, "Auction percentage must be between 0 and 100"),
+
     floorFdv: z
       .string()
       .min(1, "Floor FDV is required")

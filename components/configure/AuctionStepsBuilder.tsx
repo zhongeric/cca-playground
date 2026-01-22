@@ -131,7 +131,7 @@ export function AuctionStepsBuilder({
                 </div>
 
                 {/* Step info and remove button */}
-                <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-end gap-2 w-32 shrink-0">
                   <button
                     type="button"
                     onClick={() => removeStep(index)}

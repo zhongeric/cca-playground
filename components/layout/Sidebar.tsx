@@ -14,6 +14,7 @@ const navItems: NavItem[] = [
   { id: "intro", label: "Intro" },
   { id: "configure", label: "Configure" },
   { id: "visualize", label: "Visualize" },
+  { id: "export", label: "Export" },
 ];
 
 interface SidebarProps {

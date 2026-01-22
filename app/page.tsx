@@ -5,12 +5,13 @@ import { MainContent } from "@/components/layout/MainContent";
 import { IntroSection } from "@/components/sections/IntroSection";
 import { ConfigureSection } from "@/components/sections/ConfigureSection";
 import { VisualizeSection } from "@/components/sections/VisualizeSection";
+import { ExportSection } from "@/components/sections/ExportSection";
 import { Divider } from "@/components/ui/Divider";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { LaunchpadProvider } from "@/contexts/LaunchpadContext";
 import { Agentation } from "agentation";
 
-const sectionIds = ["intro", "configure", "visualize"];
+const sectionIds = ["intro", "configure", "visualize", "export"];
 
 export default function Home() {
   const activeSection = useScrollSpy(sectionIds);
@@ -26,6 +27,8 @@ export default function Home() {
             <ConfigureSection />
             <Divider />
             <VisualizeSection />
+            <Divider />
+            <ExportSection />
           </MainContent>
         </div>
       </div>

@@ -14,7 +14,7 @@ export function IntroSection() {
           </p>
         </div>
 
-        <Card highlight className="max-w-2xl">
+        <Card highlight className="max-w-2xl p-padding-medium">
           <div className="space-y-4">
             <h3 className="heading-4 text-light-accent-1 dark:text-dark-accent-1">
               Interactive Playground

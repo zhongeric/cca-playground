@@ -9,6 +9,7 @@ import {
 interface MetricsDashboardProps {
   metrics: LaunchpadMetrics;
   ethereumCurrentBlock: bigint | null;
+  auctionPercentage: number;
 }
 
 interface MetricCardProps {
@@ -43,7 +44,13 @@ function MetricCard({ label, value, subValue }: MetricCardProps) {
 export function MetricsDashboard({
   metrics,
   ethereumCurrentBlock,
+  auctionPercentage,
 }: MetricsDashboardProps) {
+  // Calculate auction supply from total supply * auction percentage
+  const auctionSupply =
+    (metrics.totalSupply * BigInt(Math.floor(auctionPercentage * 100))) /
+    BigInt(10000);
+
   // Calculate start and end datetimes
   const startTime = ethereumCurrentBlock
     ? getBlockApproximateTime(metrics.currentBlock, ethereumCurrentBlock)
@@ -67,10 +74,7 @@ export function MetricsDashboard({
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <MetricCard
-        label="Total Supply"
-        value={formatNumber(metrics.totalSupply)}
-      />
+      <MetricCard label="Auction Supply" value={formatNumber(auctionSupply)} />
       <MetricCard
         label="Est. Funds Raised"
         value={

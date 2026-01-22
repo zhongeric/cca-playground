@@ -30,6 +30,7 @@ export interface AuctionStep {
  * @property tokenSymbol - Token symbol (e.g., "UNI")
  * @property tokenName - Full token name (e.g., "Uniswap")
  * @property totalSupply - Total token supply as BigInt (e.g., 1000000000000000000000000n for 1M tokens with 18 decimals)
+ * @property auctionPercentage - Percentage of total supply being sold in auction (0-100)
  * @property floorFdv - Minimum fully diluted valuation in USD (e.g., 10000000 for $10M)
  * @property startBlock - Block number when the release schedule begins
  * @property auctionSteps - Array of steps defining the release schedule
@@ -38,6 +39,7 @@ export interface LaunchpadParameters {
   tokenSymbol: string;
   tokenName: string;
   totalSupply: bigint;
+  auctionPercentage: number;
   floorFdv: number;
   startBlock: bigint;
   auctionSteps: AuctionStep[];

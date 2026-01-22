@@ -128,6 +128,7 @@ export function VisualizeSection() {
           <MetricsDashboard
             metrics={metrics}
             ethereumCurrentBlock={state.ethereumCurrentBlock}
+            auctionPercentage={state.parameters.auctionPercentage}
           />
         </div>
 
@@ -153,8 +154,8 @@ export function VisualizeSection() {
                   className="text-light-neutral-2 dark:text-dark-neutral-2"
                 />
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
-                  <div className="bg-light-surface-1 dark:bg-dark-surface-1 border border-light-surface-3 dark:border-dark-surface-3 rounded-medium p-3 shadow-lg max-w-xs whitespace-normal break-words">
-                    <p className="body-3 text-light-neutral-1 dark:text-dark-neutral-1 max-w-xs">
+                  <div className="bg-light-surface-1 dark:bg-dark-surface-1 border border-light-surface-3 dark:border-dark-surface-3 rounded-medium p-3 shadow-lg w-72 max-w-sm whitespace-normal break-words">
+                    <p className="body-3 text-light-neutral-1 dark:text-dark-neutral-1">
                       This uses sample data from the $AZTEC token sale. Data is
                       composed of the first day of public bidding to the end of
                       the auction. For visualization purposes only.
